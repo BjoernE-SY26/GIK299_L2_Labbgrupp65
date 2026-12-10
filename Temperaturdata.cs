@@ -11,7 +11,7 @@ public class Temperaturdata
 
 
 
- public Temperaturdata(string day, string date, int temp );
+ public Temperaturdata(string day, string date, int temp )
  {
      Temp = temp;
      Date = date;
