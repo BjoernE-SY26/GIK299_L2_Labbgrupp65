@@ -4,6 +4,22 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello, World!");
+
+        Array<Temperaturdata> TempDataMay = new Array<Temperaturdata>();
+        
+        Temperaturdata obj1
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 }
