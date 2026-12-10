@@ -5,9 +5,8 @@ class Program
     static void Main(string[] args)
     {
 
-        Array<Temperaturdata> TempDataMay = new Array<Temperaturdata>();
-        
-        Temperaturdata obj1
+        for (Temperaturdata t in TempDataMaj)
+        Console.WriteLine(t);
 
 
 
