@@ -17,18 +17,22 @@ public class Temperaturdata
      Date = date;
      Day = day;
  }
-     public static double BeraknaMedelTemp(int [] TempDataMaj)
+     public static double BeraknaMedelTemp()
      {
          int summa = 0;
         
-         foreach (var temp in TempDataMaj)
+         foreach (var t in Månadsdata.TempDataMaj)
          {
-             summa += temp;
+             summa += t.Temp;
 
          }
 
-         return (double)summa / TempDataMaj.Length;
+         return (double)summa / Månadsdata.TempDataMaj.Length;
+         
+         
+         
      }
+     
 }
 
 
