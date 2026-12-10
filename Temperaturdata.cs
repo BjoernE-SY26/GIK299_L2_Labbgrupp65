@@ -11,13 +11,24 @@ public class Temperaturdata
 
 
 
- public Temperaturdata(string day, string date, int temp );
+ public Temperaturdata(string day, string date, int temp)
  {
      Temp = temp;
      Date = date;
      Day = day;
  }
-}
+     public static double BeraknaMedelTemp(int [] TempDataMaj)
+     {
+         int summa = 0;
+        
+         foreach (var temp in TempDataMaj)
+         {
+             summa += temp;
 
+         }
+
+         return (double)summa / TempDataMaj.Length;
+     }
+}
 
 
