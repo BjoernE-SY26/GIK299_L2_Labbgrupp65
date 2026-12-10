@@ -4,21 +4,9 @@ class Program
 {
     static void Main(string[] args)
     {
+        double medelTemp = Temperaturdata.BeraknaMedelTemp();
 
-        for (Temperaturdata t in TempDataMaj)
-        Console.WriteLine(t);
-
-
-
-
-
-
-
-
-
-
-
-
+        Console.WriteLine($"Medeltemperaturen är: {medelTemp:f1} °C");
 
     }
 }

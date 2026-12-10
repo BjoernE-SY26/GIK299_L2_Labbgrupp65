@@ -3,7 +3,7 @@ namespace GIK299_L2_Labbgrupp65;
 public class Månadsdata
 {
     
-    public Temperaturdata[] TempDataMaj { get; } =
+    public static Temperaturdata[] TempDataMaj { get; } =
     {
         new Temperaturdata("måndag", "1/5", 18),
         new Temperaturdata("tisdag", "2/5", 20),
