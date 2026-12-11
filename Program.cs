@@ -4,6 +4,9 @@ class Program
 {
     static void Main(string[] args)
     {
+        Temperaturdata.SkrivUtAlla();
+        
+        
         double medelTemp = Temperaturdata.BeraknaMedelTemp();
 
         Console.WriteLine($"Medeltemperaturen är: {medelTemp:f1} °C");

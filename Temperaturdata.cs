@@ -17,6 +17,21 @@ public class Temperaturdata
      Date = date;
      Day = day;
  }
+
+    public static void SkrivUtAlla()
+    {
+
+        {
+            for (int i = 0; i < Månadsdata.TempDataMaj.Length; i++)
+                
+                Console.WriteLine(
+                    $"{Månadsdata.TempDataMaj[i].Day} " +
+                    $"{Månadsdata.TempDataMaj[i].Date} " +
+                    $"{Månadsdata.TempDataMaj[i].Temp} °C");
+            
+        }
+    }  
+    
      public static double BeraknaMedelTemp()
      {
          int summa = 0;
