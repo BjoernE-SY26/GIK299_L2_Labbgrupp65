@@ -93,6 +93,25 @@ public class Temperaturdata
 
          return lagstaTemp;
      }
+
+
+     public static int BeraknaMedianTemp()
+     {
+         int[] temperaturer = new int[Månadsdata.TempDataMaj.Length];
+
+         for (int i = 0; i < Månadsdata.TempDataMaj.Length; i++)
+         {
+             temperaturer [i] = Månadsdata.TempDataMaj[i].Temp;
+             
+         }
+         Array.Sort(temperaturer);
+         
+         return temperaturer[15];
+     }
+
+
+     
+     
      
      
      

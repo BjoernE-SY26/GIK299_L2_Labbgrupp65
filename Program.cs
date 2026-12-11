@@ -21,5 +21,10 @@ class Program
         
         Temperaturdata.SkrivUtLagstaTemp();
 
+        Console.WriteLine("----------------------------------------");
+
+        int median = Temperaturdata.BeraknaMedianTemp();
+        Console.WriteLine($"Median temperaturen för Maj är: {median}°C");
+
     }
 }
