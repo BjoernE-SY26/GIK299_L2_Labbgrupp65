@@ -32,8 +32,10 @@ public class Månadsdata
         new Temperaturdata("Torsdag", "25/5", 18),
         new Temperaturdata("Fredag", "26/5", 22),
         new Temperaturdata("Lördag", "27/5", 14),
-        new Temperaturdata("Söndag", "28/5", 15),
-        // ... fyll på resten av dagarna
+        new Temperaturdata("Söndag", "28/5", 12),
+        new Temperaturdata("Måndag", "29/5", 11),
+        new Temperaturdata("Tisdag", "30/5", 8),
+        new Temperaturdata("Söndag", "31/5", 5),
     };
     
 }

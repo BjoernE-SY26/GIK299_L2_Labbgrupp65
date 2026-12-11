@@ -27,7 +27,7 @@ public class Temperaturdata
                 Console.WriteLine(
                     $"{Månadsdata.TempDataMaj[i].Day} " +
                     $"{Månadsdata.TempDataMaj[i].Date} " +
-                    $"{Månadsdata.TempDataMaj[i].Temp} °C");
+                    $"{Månadsdata.TempDataMaj[i].Temp}°C");
             
         }
     }  
@@ -47,6 +47,54 @@ public class Temperaturdata
          
          
      }
+     
+     public static int SkrivUtHogstaTemp()
+     {
+         int hogstaTemp = Månadsdata.TempDataMaj[0].Temp;
+
+         foreach (var t in Månadsdata.TempDataMaj)
+         {
+             if (t.Temp > hogstaTemp)
+             {
+                 hogstaTemp = t.Temp;
+             }
+         }
+
+         foreach (var t in Månadsdata.TempDataMaj)
+         {
+             if (t.Temp == hogstaTemp)
+             {
+                 Console.WriteLine($"Högsta temperaturen var: {t.Day} {t.Date} {t.Temp}°C");
+             }
+         }
+
+         return hogstaTemp;
+     }
+     
+     public static int SkrivUtLagstaTemp()
+     {
+         int lagstaTemp = Månadsdata.TempDataMaj[0].Temp;
+
+         foreach (var t in Månadsdata.TempDataMaj)
+         {
+             if (t.Temp < lagstaTemp)
+             {
+                 lagstaTemp = t.Temp;
+             }
+         }
+
+         foreach (var t in Månadsdata.TempDataMaj)
+         {
+             if (t.Temp == lagstaTemp)
+             {
+                 Console.WriteLine($"Lägsta temperaturen var: {t.Day} {t.Date} {t.Temp}°C");
+             }
+         }
+
+         return lagstaTemp;
+     }
+     
+     
      
 }
 

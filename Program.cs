@@ -9,7 +9,17 @@ class Program
         
         double medelTemp = Temperaturdata.BeraknaMedelTemp();
 
-        Console.WriteLine($"Medeltemperaturen är: {medelTemp:f1} °C");
+        Console.WriteLine("--------------------------------------");
+        
+        Console.WriteLine($"Medeltemperaturen är: {medelTemp:f1}°C");
+
+        Console.WriteLine("---------------------------------------");
+
+        Temperaturdata.SkrivUtHogstaTemp();
+
+        Console.WriteLine("---------------------------------------");
+        
+        Temperaturdata.SkrivUtLagstaTemp();
 
     }
 }
