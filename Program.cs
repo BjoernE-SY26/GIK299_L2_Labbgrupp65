@@ -2,10 +2,10 @@
 
 class Program
 {
+        public static bool runTheProgram = true;
     static void Main(string[] args)
     {
         int initialInput; 
-        bool runTheProgram = true;
         
         Console.WriteLine("*** Välkommen till Disas Temperaturanalys! ***");
 
@@ -21,7 +21,7 @@ class Program
                 switch (initialInput)
                 {
                     case 1:
-                        Console.WriteLine("Vilken information önskar du få ut (väl bland nedanstående:?");
+                        Console.WriteLine("Vilken information önskar du få ut (väl bland nedanstående alternativ):");
 
                         Användaralternativ.Meny();
                         

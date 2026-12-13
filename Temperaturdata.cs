@@ -110,7 +110,52 @@ public class Temperaturdata
      }
 
 
-     
+     public static int[] SorteraTemp()
+     {
+         int[] temperaturer = new int[Månadsdata.TempDataMaj.Length];
+
+         for (int i = 0; i < Månadsdata.TempDataMaj.Length; i++)
+         {
+             temperaturer [i] = Månadsdata.TempDataMaj[i].Temp;
+         }
+         Array.Sort(temperaturer);
+         return temperaturer;
+         
+
+         /* Fungerar inte atm, orkar inte försöka fixa det just nu..
+        
+         int tempOrderChoice;
+         Console.WriteLine("Välj ifall du vill ha temperaturerna i:");
+         Console.WriteLine("1: stigande ordning");
+         Console.WriteLine("2: fallande ordning");
+         bool sorteradOrdning = int.TryParse(Console.ReadLine(), out tempOrderChoice);
+         while (sorteradOrdning)
+         {
+             
+             switch (tempOrderChoice)
+             {
+                case 1:
+                 Array.Sort(temperaturer);
+                sorteradOrdning = false;
+                break;
+
+             
+                case 2: 
+                  Array.Sort(temperaturer);
+                 Array.Reverse(temperaturer);
+                 sorteradOrdning = false;
+                 break;
+                
+                default:
+                 Console.WriteLine("fel inmatning, du måste svara 1 eller 2");
+                 break;
+             }
+         }  
+         */
+         
+
+
+     }
      
      
      

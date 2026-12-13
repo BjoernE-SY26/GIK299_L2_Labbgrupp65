@@ -10,8 +10,7 @@ public class Användaralternativ
         while (RunMenu)
         {
             Console.WriteLine();
-            Console.WriteLine(
-                "Välj bland nedanstående alternativ:");
+            Console.WriteLine();
             Console.WriteLine(
                 "1: Få en lista över temperaturdata för varje dag i maj.");
             Console.WriteLine(
@@ -64,7 +63,12 @@ public class Användaralternativ
 
                         break;
                     case 6:
-
+                        int[] sorteradeTemperaturer = Temperaturdata.SorteraTemp();
+                        Console.WriteLine($"här är listan, sorterad från lägst till högst:");
+                        foreach (int t in sorteradeTemperaturer)
+                        {
+                            Console.WriteLine($"{t}°C");
+                        }
                         break;
                     case 7:
                         Console.WriteLine("Under uppbyggnad...");
@@ -78,7 +82,8 @@ public class Användaralternativ
 
                         break;
                     case 10:
-                        Console.WriteLine("Under uppbyggnad...");
+                        RunMenu = false;
+                        Program.runTheProgram = false;
 
                         break;
                     default:
