@@ -4,152 +4,156 @@ namespace GIK299_L2_Labbgrupp65;
 
 public class Temperaturdata
 {
- public int Temp { get; set; }
- public string Date { get; set; }
- public string Day { get; set; }
+    public int Temp { get; set; }
+    public string Date { get; set; }
+    public string Day { get; set; }
 
 
 
 
- public Temperaturdata(string day, string date, int temp)
- {
-     Temp = temp;
-     Date = date;
-     Day = day;
- }
+    public Temperaturdata(string day, string date, int temp)
+    {
+        Temp = temp;
+        Date = date;
+        Day = day;
+    }
 
     public static void SkrivUtAlla()
     {
 
         {
             for (int i = 0; i < Månadsdata.TempDataMaj.Length; i++)
-                
+
                 Console.WriteLine(
                     $"{Månadsdata.TempDataMaj[i].Day} " +
                     $"{Månadsdata.TempDataMaj[i].Date} " +
                     $"{Månadsdata.TempDataMaj[i].Temp}°C");
-            
+
         }
-    }  
-    
-     public static double BeraknaMedelTemp()
-     {
-         int summa = 0;
-        
-         foreach (var t in Månadsdata.TempDataMaj)
-         {
-             summa += t.Temp;
+    }
 
-         }
+    public static double BeraknaMedelTemp()
+    {
+        int summa = 0;
 
-         return (double)summa / Månadsdata.TempDataMaj.Length;
-         
-         
-         
-     }
-     
-     public static int SkrivUtHogstaTemp()
-     {
-         int hogstaTemp = Månadsdata.TempDataMaj[0].Temp;
+        foreach (var t in Månadsdata.TempDataMaj)
+        {
+            summa += t.Temp;
 
-         foreach (var t in Månadsdata.TempDataMaj)
-         {
-             if (t.Temp > hogstaTemp)
-             {
-                 hogstaTemp = t.Temp;
-             }
-         }
+        }
 
-         foreach (var t in Månadsdata.TempDataMaj)
-         {
-             if (t.Temp == hogstaTemp)
-             {
-                 Console.WriteLine($"Högsta temperaturen var: {t.Day} {t.Date} {t.Temp}°C");
-             }
-         }
-
-         return hogstaTemp;
-     }
-     
-     public static int SkrivUtLagstaTemp()
-     {
-         int lagstaTemp = Månadsdata.TempDataMaj[0].Temp;
-
-         foreach (var t in Månadsdata.TempDataMaj)
-         {
-             if (t.Temp < lagstaTemp)
-             {
-                 lagstaTemp = t.Temp;
-             }
-         }
-
-         foreach (var t in Månadsdata.TempDataMaj)
-         {
-             if (t.Temp == lagstaTemp)
-             {
-                 Console.WriteLine($"Lägsta temperaturen var: {t.Day} {t.Date} {t.Temp}°C");
-             }
-         }
-
-         return lagstaTemp;
-     }
+        return (double)summa / Månadsdata.TempDataMaj.Length;
 
 
-     public static int BeraknaMedianTemp()
-     {
-         int[] temperaturer = new int[Månadsdata.TempDataMaj.Length];
 
-         for (int i = 0; i < Månadsdata.TempDataMaj.Length; i++)
-         {
-             temperaturer [i] = Månadsdata.TempDataMaj[i].Temp;
-             
-         }
-         Array.Sort(temperaturer);
-         
-         return temperaturer[15];
-     }
+    }
+
+    public static int SkrivUtHogstaTemp()
+    {
+        int hogstaTemp = Månadsdata.TempDataMaj[0].Temp;
+
+        foreach (var t in Månadsdata.TempDataMaj)
+        {
+            if (t.Temp > hogstaTemp)
+            {
+                hogstaTemp = t.Temp;
+            }
+        }
+
+        foreach (var t in Månadsdata.TempDataMaj)
+        {
+            if (t.Temp == hogstaTemp)
+            {
+                Console.WriteLine($"Högsta temperaturen var: {t.Day} {t.Date} {t.Temp}°C");
+            }
+        }
+
+        return hogstaTemp;
+    }
+
+    public static int SkrivUtLagstaTemp()
+    {
+        int lagstaTemp = Månadsdata.TempDataMaj[0].Temp;
+
+        foreach (var t in Månadsdata.TempDataMaj)
+        {
+            if (t.Temp < lagstaTemp)
+            {
+                lagstaTemp = t.Temp;
+            }
+        }
+
+        foreach (var t in Månadsdata.TempDataMaj)
+        {
+            if (t.Temp == lagstaTemp)
+            {
+                Console.WriteLine($"Lägsta temperaturen var: {t.Day} {t.Date} {t.Temp}°C");
+            }
+        }
+
+        return lagstaTemp;
+    }
 
 
-     public static int[] SorteraTemp()
-     {
-         int tempOrderChoice;
-         Console.WriteLine("Välj ifall du vill ha temperaturerna i:");
-         Console.WriteLine("1: stigande ordning");
-         Console.WriteLine("2: fallande ordning");
-         bool sorteradOrdning = int.TryParse(Console.ReadLine(), out tempOrderChoice);
-         while (sorteradOrdning)
-         {
+    public static int BeraknaMedianTemp()
+    {
+        int[] temperaturer = new int[Månadsdata.TempDataMaj.Length];
+
+        for (int i = 0; i < Månadsdata.TempDataMaj.Length; i++)
+        {
+            temperaturer[i] = Månadsdata.TempDataMaj[i].Temp;
+
+        }
+
+        Array.Sort(temperaturer);
+
+        return temperaturer[15];
+    }
 
 
-             int[] temperaturer = new int[Månadsdata.TempDataMaj.Length];
-
-             for (int i = 0; i < Månadsdata.TempDataMaj.Length; i++)
-             {
-                 temperaturer[i] = Månadsdata.TempDataMaj[i].Temp;
-                 // Array.Sort(temperaturer);
-                 // return temperaturer;
-             }
-         }
-
-             switch (tempOrderChoice)
-             {
-                 case 1:
-                     Array.Sort(temperaturer);
-                     sorteradOrdning = false;
-                     break;
+    public static int[] SorteraTemp()
+    {
+        int tempOrderChoice;
+        int[]temperaturer = new int[Månadsdata.TempDataMaj.Length];
+        Console.WriteLine("Välj ifall du vill ha temperaturerna i:");
+        Console.WriteLine("1: stigande ordning");
+        Console.WriteLine("2: fallande ordning");
+        bool sorteradOrdning = int.TryParse(Console.ReadLine(), out tempOrderChoice);
+        while (sorteradOrdning)
+        {
 
 
-                 case 2:
-                     Array.Sort(temperaturer);
-                     Array.Reverse(temperaturer);
-                     sorteradOrdning = false;
-                     break;
+            for (int i = 0; i < Månadsdata.TempDataMaj.Length; i++)
+            {
+                temperaturer[i] = Månadsdata.TempDataMaj[i].Temp;
+                // Array.Sort(temperaturer);
+            }
 
-                 default:
-                     Console.WriteLine("fel inmatning, du måste svara 1 eller 2");
-                     break;
-             }
-     }
+
+            switch (tempOrderChoice)
+            {
+                case 1:
+                    Array.Sort(temperaturer);
+                    sorteradOrdning = false;
+                    
+                    break;
+
+
+                case 2:
+                    Array.Sort(temperaturer);
+                    Array.Reverse(temperaturer);
+                    sorteradOrdning = false;
+                   
+                    break;
+
+                default:
+                    Console.WriteLine("fel inmatning, du måste svara 1 eller 2");
+                    break;
+            }
+        }
+        return temperaturer;
+    }
+}     
              
 
          

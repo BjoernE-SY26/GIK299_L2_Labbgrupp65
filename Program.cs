@@ -143,6 +143,7 @@ class Program
             {
                 Console.WriteLine("Fel inmatning, försök igen (med en siffra).");
             }
+            Thread.Sleep(5000);
         }
 
     }
