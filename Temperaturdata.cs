@@ -153,6 +153,39 @@ public class Temperaturdata
         }
         return temperaturer;
     }
+
+    public static void ValjOverstigandeDagar()
+    {
+        string[] datum = new String[Månadsdata.TempDataMaj.Length];
+        int[] temp = new int[Månadsdata.TempDataMaj.Length];
+        int chosenValue;
+        Console.WriteLine("Ange tröskelvärde:");
+        bool choice = int.TryParse(Console.ReadLine(), out chosenValue);
+
+        for (int i = 0; i < Månadsdata.TempDataMaj.Length; i++)
+        {
+            //Console.WriteLine(Månadsdata.TempDataMaj[i].Temp);
+            if (chosenValue<Månadsdata.TempDataMaj[i].Temp)
+            {
+                datum[i] = Månadsdata.TempDataMaj[i].Date;
+                Console.WriteLine(datum[i]);
+
+            }
+            if (chosenValue>=22)
+            {
+                Console.WriteLine("Felaktigt värde, temperaturen får inte överstiga månadens högsta eller lägsta temperatur");
+            }
+        }
+
+       /* foreach (var d in datum)
+        {
+            Console.WriteLine(d);
+        }*/
+        
+        
+    }
+    
+    
 }     
              
 
