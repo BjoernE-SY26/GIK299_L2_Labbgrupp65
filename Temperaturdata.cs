@@ -181,8 +181,63 @@ public class Temperaturdata
         {
             Console.WriteLine(d);
         }*/
+    }
+    public static void BeforeandAfter(){
+       int chosenValue;
+       Console.WriteLine("välj ett datum i Maj för att få den dagens temperatur samt dagen innan och efter:");
+       bool choice = int.TryParse(Console.ReadLine(), out chosenValue);
+
+       if (!choice)
+       {
+           Console.WriteLine("Felaktigt värde, försök igen fast med siffror!");
+       }
+
+       while (choice)
+       {
+           
+           if (chosenValue < 1)
+           {
+               Console.WriteLine("Du måste mata in ett värde mellan 1-31");
+               choice = int.TryParse(Console.ReadLine(), out chosenValue); 
+           }
+           else if (chosenValue>31)
+           {
+               Console.WriteLine("Du måste mata in ett värde mellan 1-31");
+               choice = int.TryParse(Console.ReadLine(), out chosenValue);
+           }
+           else
+           {
+               int index = chosenValue - 1;
+
+               if (index == 0)
+               {
+                   Console.WriteLine("Dagen innan går ej att nå ty detta var i april");
+                   Console.WriteLine($"Önskad dag: {Månadsdata.TempDataMaj[index].Date}, temp:{Månadsdata.TempDataMaj[index].Temp}°C");
+                   Console.WriteLine($"Dagen efter:{Månadsdata.TempDataMaj[index+1].Date}, temp:{Månadsdata.TempDataMaj[index+1].Temp}°C");
+                   break;
+               }
+               else if (index == 30)
+               {
+                   Console.WriteLine($"Dagen innan: {Månadsdata.TempDataMaj[index-1].Date}, temp:{Månadsdata.TempDataMaj[index-1].Temp}°C");
+                   Console.WriteLine($"Önskad dag: {Månadsdata.TempDataMaj[index].Date}, temp:{Månadsdata.TempDataMaj[index].Temp}°C");
+                   Console.WriteLine("Dagen efter går ej att nås, ty detta är i juni");
+                   break;
+               }
+               else
+               {
+               Console.WriteLine($"Dagen innan: {Månadsdata.TempDataMaj[index-1].Date}, temp:{Månadsdata.TempDataMaj[index-1].Temp}°C");
+               Console.WriteLine($"Önskad dag: {Månadsdata.TempDataMaj[index].Date}, temp:{Månadsdata.TempDataMaj[index].Temp}°C");
+               Console.WriteLine($"Dagen efter:{Månadsdata.TempDataMaj[index+1].Date}, temp:{Månadsdata.TempDataMaj[index+1].Temp}°C");
+               break;
+               
+                   
+               }
+           }
+           
         
-        
+       }
+       
+       
     }
     
     

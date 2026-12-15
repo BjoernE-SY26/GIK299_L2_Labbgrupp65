@@ -121,7 +121,7 @@ class Program
                         Temperaturdata.ValjOverstigandeDagar();
                         break;
                     case 8:
-                        Console.WriteLine("Under uppbyggnad...");
+                        Temperaturdata.BeforeandAfter();
 
                         break;
                     case 9:
