@@ -4,7 +4,7 @@ presentera temperaturen för det datum som användaren anger, samt för dagen in
 arrayen endast innehåller dagarna i den aktuella månaden behöver vi använda en while-loop med olika villkor och
 if/else-satser för att hantera de fall där användaren väljer månadens första eller sista dag.
  
-ifall vi skulle lägga till index i arrayen för dagar till månaden efter kommer det bli fel när vi anropar arrayen i 
+Ifall vi skulle lägga till index i arrayen för dagar till månaden efter kommer det bli fel när vi anropar arrayen i 
 till exempel user story 1. Då hade vi fått med även dom dagarna i frågan om att få månadens temperaturer. 
 Det hade då varit smidigare att använda sig av en lista för att lägga till dagar efter och innan så man i den
 kan lägga till dagar när man kommer till user story 8.

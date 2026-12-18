@@ -2,7 +2,7 @@
 
 class Program
 {
-        public static bool runTheProgram = true;
+        public static bool RunTheProgram = true;
     static void Main(string[] args)
     {
         int initialInput;
@@ -11,7 +11,7 @@ class Program
         
         Console.WriteLine("*** Välkommen till Disas Temperaturanalys! ***");
 
-        while (runTheProgram)
+        while (RunTheProgram)
         {
             Console.WriteLine("Vänligen välj vad du önskar göra:");
             Console.WriteLine("\t1: kör programmet och välj vilken information du önskar visas:");
@@ -31,7 +31,7 @@ class Program
                     case 2:
 
                         Console.WriteLine("okej, tack & hej!");
-                        runTheProgram = false;
+                        RunTheProgram = false;
                         break;
                     default:
                         Console.WriteLine("Du måste välja mellan 1 eller 2");
@@ -48,10 +48,10 @@ class Program
         
         static void Meny(Månadsdata utrakningar)
     {
-        int MenyVal;
-        bool RunMenu = true;
+        int menyVal;
+        bool runMenu = true;
 
-        while (RunMenu)
+        while (runMenu)
         {
             Console.WriteLine();
             Console.WriteLine();
@@ -77,11 +77,11 @@ class Program
                 "\t10: avsluta programmet");
             Console.WriteLine();
 
-            bool tempVal = int.TryParse(Console.ReadLine(), out MenyVal);
+            bool tempVal = int.TryParse(Console.ReadLine(), out menyVal);
 
             if (tempVal)
             {
-                switch (MenyVal)
+                switch (menyVal)
                 {
                     case 1:
                         utrakningar.SkrivUtAlla();
@@ -126,8 +126,8 @@ class Program
 
                         break;
                     case 10:
-                        RunMenu = false;
-                        Program.runTheProgram = false;
+                        runMenu = false;
+                        Program.RunTheProgram = false;
 
                         break;
                     default:
