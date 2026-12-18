@@ -25,7 +25,7 @@ class Program
                     case 1:
                         Console.WriteLine("Vilken information önskar du få ut (väl bland nedanstående alternativ):");
 
-                        Meny(Månadsdata utrakningar);
+                        Meny(utrakningar);
                         
                         break;
                     case 2:
@@ -118,7 +118,7 @@ class Program
                         utrakningar.ValjOverstigandeDagar();
                         break;
                     case 8:
-                        Console.WriteLine("Under uppbyggnad...");
+                        utrakningar.BeforeandAfter();
 
                         break;
                     case 9:
