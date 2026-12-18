@@ -41,11 +41,6 @@ class Program
             {
                 Console.WriteLine("Du måste skriva in en siffra, 1 eller 2");
             }
-                    
-                
-                
-            
-
 
         }
         
@@ -92,7 +87,7 @@ class Program
                         break;
                     case 2:
                         double medelTemp = Temperaturdata.BeraknaMedelTemp();
-                        Console.WriteLine($"Medeltemperaturen är: {medelTemp:f1}°C");
+                        Console.WriteLine($"Medeltemperaturen för Maj månad var: {medelTemp:f1}°C");
                         Console.WriteLine("--------------------------------------");
                         break;
                     case 3:
@@ -105,13 +100,13 @@ class Program
                         break;
                     case 5:
                         int median = Temperaturdata.BeraknaMedianTemp();
-                        Console.WriteLine($"Median temperaturen för Maj är: {median}°C");
+                        Console.WriteLine($"Mediantemperaturen för Maj var: {median}°C");
                         Console.WriteLine("----------------------------------------");
 
                         break;
                     case 6:
                         int[] sorteradeTemperaturer = Temperaturdata.SorteraTemp();
-                        Console.WriteLine($"här är listan, sorterad från lägst till högst:");
+                        Console.WriteLine($"här är listan, sorterad som du önskat:");
                         foreach (int t in sorteradeTemperaturer)
                         {
                             Console.WriteLine($"{t}°C");
@@ -125,7 +120,7 @@ class Program
 
                         break;
                     case 9:
-                        Console.WriteLine("Under uppbyggnad...");
+                        Temperaturdata.VanligasteTemp();
 
                         break;
                     case 10:
@@ -148,31 +143,5 @@ class Program
 
     }
 
-        
-        
-        
-        /* Lagt samtliga i den nya klassen, Användaralternativ
-         
-         Temperaturdata.SkrivUtAlla();
-
-        double medelTemp = Temperaturdata.BeraknaMedelTemp();
-
-        Console.WriteLine("--------------------------------------");
-        
-        Console.WriteLine($"Medeltemperaturen är: {medelTemp:f1}°C");
-
-        Console.WriteLine("---------------------------------------");
-
-        Temperaturdata.SkrivUtHogstaTemp();
-
-        Console.WriteLine("---------------------------------------");
-        
-        Temperaturdata.SkrivUtLagstaTemp();
-
-        Console.WriteLine("----------------------------------------");
-
-        int median = Temperaturdata.BeraknaMedianTemp();
-        Console.WriteLine($"Median temperaturen för Maj är: {median}°C");
-*/
     }
 }

@@ -2,18 +2,11 @@ namespace GIK299_L2_Labbgrupp65;
 
 public class Månadsdata
 {
-    // Objektet får en egen referens till den befintliga månadsarrayen.
-    private Temperaturdata[] tempDataMaj;
-
-    public Månadsdata()
-    {
-        tempDataMaj = TempDataMaj;
-    }
-
-    // Till följd av arrayens storlek har vi valt att hålla basdata
-    // åtskild från analysmetoderna.
-    // Temperaturerna är manuellt inlagda för att göra datan lätt att överblicka
-    // och för att underlätta kontroll av resultaten vid testkörning.
+    //Till följd av dennes storlek så beslutade vi att det skulle vara lättast att överblicka ifall 
+    //nedanstående "basdata" ligger skiljt från klassen med alla beräkningar (Temperaturdata.cs)
+    
+    // Vi har vidare valt att manuellt lägga in dagarnas temperaturer för att lättare kunna överblickade de resultat vi 
+    //  får i tjärnuppgifterna, samt för att lätt kunna hålla koll på vår data vid testkörningar.
     public static Temperaturdata[] TempDataMaj { get; } =
     {
         new Temperaturdata("måndag", "1/5", 18),
@@ -47,6 +40,7 @@ public class Månadsdata
         new Temperaturdata("måndag", "29/5", 11),
         new Temperaturdata("tisdag", "30/5", 12),
         new Temperaturdata("onsdag", "31/5", 5),
-
+        
     };
+    
 }

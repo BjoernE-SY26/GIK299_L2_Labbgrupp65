@@ -1,31 +1,58 @@
- public void SkrivUtAlla()
+using System.Runtime.InteropServices.JavaScript;
+
+namespace GIK299_L2_Labbgrupp65;
+
+public class Temperaturdata
+{
+    public int Temp { get; set; }
+    public string Date { get; set; }
+    public string Day { get; set; }
+
+
+
+
+    public Temperaturdata(string day, string date, int temp)
     {
+        Temp = temp;
+        Date = date;
+        Day = day;
+    }
+
+    public static void SkrivUtAlla()
+    {
+
         {
-            for (int i = 0; i < tempDataMaj.Length; i++)
+            for (int i = 0; i < Månadsdata.TempDataMaj.Length; i++)
+
                 Console.WriteLine(
-                    $"{tempDataMaj[i].Day} " +
-                    $"{tempDataMaj[i].Date} " +
-                    $"{tempDataMaj[i].Temp}°C");
+                    $"{Månadsdata.TempDataMaj[i].Day} " +
+                    $"{Månadsdata.TempDataMaj[i].Date} " +
+                    $"{Månadsdata.TempDataMaj[i].Temp}°C");
+
         }
     }
 
-    public double BeraknaMedelTemp()
+    public static double BeraknaMedelTemp()
     {
         int summa = 0;
 
-        foreach (Temperaturdata t in tempDataMaj)
+        foreach (Temperaturdata t in Månadsdata.TempDataMaj)
         {
             summa += t.Temp;
+
         }
 
-        return (double)summa / tempDataMaj.Length;
+        return (double)summa / Månadsdata.TempDataMaj.Length;
+
+
+
     }
 
-    public int SkrivUtHogstaTemp()
+    public static int SkrivUtHogstaTemp()
     {
-        int hogstaTemp = tempDataMaj[0].Temp;
+        int hogstaTemp = Månadsdata.TempDataMaj[0].Temp;
 
-        foreach (Temperaturdata t in tempDataMaj)
+        foreach (Temperaturdata t in Månadsdata.TempDataMaj)
         {
             if (t.Temp > hogstaTemp)
             {
@@ -33,7 +60,7 @@
             }
         }
 
-        foreach (Temperaturdata t in tempDataMaj)
+        foreach (Temperaturdata t in Månadsdata.TempDataMaj)
         {
             if (t.Temp == hogstaTemp)
             {
@@ -43,12 +70,12 @@
 
         return hogstaTemp;
     }
-    
-    public int SkrivUtLagstaTemp()
-    {
-        int lagstaTemp = tempDataMaj[0].Temp;
 
-        foreach (var t in tempDataMaj)
+    public static int SkrivUtLagstaTemp()
+    {
+        int lagstaTemp = Månadsdata.TempDataMaj[0].Temp;
+
+        foreach (var t in Månadsdata.TempDataMaj)
         {
             if (t.Temp < lagstaTemp)
             {
@@ -56,7 +83,7 @@
             }
         }
 
-        foreach (Temperaturdata t in tempDataMaj)
+        foreach (Temperaturdata t in Månadsdata.TempDataMaj)
         {
             if (t.Temp == lagstaTemp)
             {
@@ -67,13 +94,15 @@
         return lagstaTemp;
     }
 
-    public int BeraknaMedianTemp()
-    {
-        int[] temperaturer = new int[tempDataMaj.Length];
 
-        for (int i = 0; i < tempDataMaj.Length; i++)
+    public static int BeraknaMedianTemp()
+    {
+        int[] temperaturer = new int[Månadsdata.TempDataMaj.Length];
+
+        for (int i = 0; i < Månadsdata.TempDataMaj.Length; i++)
         {
-            temperaturer[i] = tempDataMaj[i].Temp;
+            temperaturer[i] = Månadsdata.TempDataMaj[i].Temp;
+
         }
 
         Array.Sort(temperaturer);
@@ -81,11 +110,12 @@
         return temperaturer[15];
     }
 
-    public int[] SorteraTemp()
+
+    public static int[] SorteraTemp()
     {
         bool case1 = true;
         int tempOrderChoice;
-        int[] temperaturer = new int[tempDataMaj.Length];
+        int[]temperaturer = new int[Månadsdata.TempDataMaj.Length];
         Console.WriteLine("Välj ifall du vill ha temperaturerna i:");
         Console.WriteLine("1: stigande ordning");
         Console.WriteLine("2: fallande ordning");
@@ -104,25 +134,29 @@
         }
         while (sorteradOrdning)
         {
-            for (int i = 0; i < tempDataMaj.Length; i++)
+
+
+            for (int i = 0; i < Månadsdata.TempDataMaj.Length; i++)
             {
-                temperaturer[i] = tempDataMaj[i].Temp;
+                temperaturer[i] = Månadsdata.TempDataMaj[i].Temp;
                 // Array.Sort(temperaturer);
             }
+
 
             switch (tempOrderChoice)
             {
                 case 1:
                     Array.Sort(temperaturer);
                     sorteradOrdning = false;
-
+                    
                     break;
+
 
                 case 2:
                     Array.Sort(temperaturer);
                     Array.Reverse(temperaturer);
                     sorteradOrdning = false;
-
+                   
                     break;
 
                 default:
@@ -130,11 +164,11 @@
                     sorteradOrdning = int.TryParse(Console.ReadLine(), out tempOrderChoice);
                     break;
             }
-        }
+        } 
         return temperaturer;
     }
 
-    public void ValjOverstigandeDagar()
+    public static void ValjOverstigandeDagar()
     {
         int chosenValue;
         bool run = true;
@@ -151,11 +185,11 @@
                 }
                 else
                 {
-                    for (int i = 0; i < tempDataMaj.Length; i++)
+                    for (int i = 0; i < Månadsdata.TempDataMaj.Length; i++)
                     {
-                        if (chosenValue < tempDataMaj[i].Temp)
+                        if (chosenValue < Månadsdata.TempDataMaj[i].Temp)
                         {
-                            Console.WriteLine($"{tempDataMaj[i].Date}: {tempDataMaj[i].Temp}°C");
+                            Console.WriteLine($"{Månadsdata.TempDataMaj[i].Date}: {Månadsdata.TempDataMaj[i].Temp}°C");
                         }
                     }
 
@@ -168,94 +202,110 @@
             }
         }
     }
-    public void BeforeandAfter()
-    {
-        int chosenValue;
-        bool cases = true;
-        bool lastTry = false;
-        Console.WriteLine("välj ett datum i Maj för att få den dagens temperatur samt dagen innan och efter:");
-        bool choice = int.TryParse(Console.ReadLine(), out chosenValue);
+    
 
-        while (cases)
+       /* foreach (var d in datum)
         {
-            //"case" 1
-            if (!choice)
-            {
-                Console.WriteLine("Felaktigt värde, försök igen fast med siffror!");
-                choice = int.TryParse(Console.ReadLine(), out chosenValue);
-            }
+            Console.WriteLine(d);
+        }*/
+    public static void BeforeandAfter(){
+       int chosenValue;
+       bool cases = true;
+       bool lastTry = false;
+       Console.WriteLine("välj ett datum i Maj för att få den dagens temperatur samt dagen innan och efter:");
+       bool choice = int.TryParse(Console.ReadLine(), out chosenValue);
+
+       while (cases)
+       {
+           //"case" 1
+           if (!choice)
+           {
+               Console.WriteLine("Felaktigt värde, försök igen fast med siffror!");
+               choice = int.TryParse(Console.ReadLine(), out chosenValue); 
+           }
             //"case" 2
-            while (choice)
-            {
-                cases = false;
+           while (choice)
+           {
+               cases = false;
+               
+               if (chosenValue < 1)
+               {
+                   Console.WriteLine("Du måste mata in ett värde mellan 1-31");
+                   choice = int.TryParse(Console.ReadLine(), out chosenValue);
+                   if (!choice)
+                   {
+                       Console.WriteLine("måste vara en siffra mellan 1-31!!");
+                       choice = int.TryParse(Console.ReadLine(), out chosenValue);
+                       
+                   }
+               }
+               else if (chosenValue>31)
+               {
+                   while (!lastTry)
+                   {
+                       Console.WriteLine("Du måste mata in ett värde mellan 1-31");
+                       choice = int.TryParse(Console.ReadLine(), out chosenValue);
+                       if (!choice)
+                       {
+                           Console.WriteLine("måste vara en siffra mellan 1-31!!");
+                           choice = int.TryParse(Console.ReadLine(), out chosenValue);
+                           
+                       }
+                       else
+                       {
+                           Console.WriteLine("sefsefes");
+                           lastTry = true;
+                           break;
+                       }
+                       
+                   }
+               }
+               else
+               {
+                   int index = chosenValue - 1;
 
-                if (chosenValue < 1)
-                {
-                    Console.WriteLine("Du måste mata in ett värde mellan 1-31");
-                    choice = int.TryParse(Console.ReadLine(), out chosenValue);
-                    if (!choice)
-                    {
-                        Console.WriteLine("måste vara en siffra mellan 1-31!!");
-                        choice = int.TryParse(Console.ReadLine(), out chosenValue);
-                    }
-                }
-                else if (chosenValue > 31)
-                {
-                    while (!lastTry)
-                    {
-                        Console.WriteLine("Du måste mata in ett värde mellan 1-31");
-                        choice = int.TryParse(Console.ReadLine(), out chosenValue);
-                        if (!choice)
-                        {
-                            Console.WriteLine("måste vara en siffra mellan 1-31!!");
-                            choice = int.TryParse(Console.ReadLine(), out chosenValue);
-                        }
-                        else
-                        {
-                            lastTry = true;
-                            break;
-                        }
-                    }
-                }
-                else
-                               {
-                    int index = chosenValue - 1;
-
-                    if (index == 0)
-                    {
-                        Console.WriteLine("Dagen innan går ej att nå ty detta var i april");
-                        Console.WriteLine($"Önskad dag: {tempDataMaj[index].Date}, temp:{tempDataMaj[index].Temp}°C");
-                        Console.WriteLine($"Dagen efter:{tempDataMaj[index + 1].Date}, temp:{tempDataMaj[index + 1].Temp}°C");
-                        break;
-                    }
-                    else if (index == 30)
-                    {
-                        Console.WriteLine($"Dagen innan: {tempDataMaj[index - 1].Date}, temp:{tempDataMaj[index - 1].Temp}°C");
-                        Console.WriteLine($"Önskad dag: {tempDataMaj[index].Date}, temp:{tempDataMaj[index].Temp}°C");
-                        Console.WriteLine("Dagen efter går ej att nås, ty detta är i juni");
-                        break;
-                    }
-                    else
-                    {
-                        Console.WriteLine($"Dagen innan: {tempDataMaj[index - 1].Date}, temp:{tempDataMaj[index - 1].Temp}°C");
-                        Console.WriteLine($"Önskad dag: {tempDataMaj[index].Date}, temp:{tempDataMaj[index].Temp}°C");
-                        Console.WriteLine($"Dagen efter:{tempDataMaj[index + 1].Date}, temp:{tempDataMaj[index + 1].Temp}°C");
-                        break;
-                    }
-                }
-            }
-        }
+                   if (index == 0)
+                   {
+                       Console.WriteLine("Dagen innan går ej att nå ty detta var i april");
+                       Console.WriteLine($"Önskad dag: {Månadsdata.TempDataMaj[index].Date}, temp:{Månadsdata.TempDataMaj[index].Temp}°C");
+                       Console.WriteLine($"Dagen efter:{Månadsdata.TempDataMaj[index+1].Date}, temp:{Månadsdata.TempDataMaj[index+1].Temp}°C");
+                       break;
+                   }
+                   else if (index == 30)
+                   {
+                       Console.WriteLine($"Dagen innan: {Månadsdata.TempDataMaj[index-1].Date}, temp:{Månadsdata.TempDataMaj[index-1].Temp}°C");
+                       Console.WriteLine($"Önskad dag: {Månadsdata.TempDataMaj[index].Date}, temp:{Månadsdata.TempDataMaj[index].Temp}°C");
+                       Console.WriteLine("Dagen efter går ej att nås, ty detta är i juni");
+                       break;
+                   }
+                   else
+                   {
+                       Console.WriteLine($"Dagen innan: {Månadsdata.TempDataMaj[index-1].Date}, temp:{Månadsdata.TempDataMaj[index-1].Temp}°C");
+                       Console.WriteLine($"Önskad dag: {Månadsdata.TempDataMaj[index].Date}, temp:{Månadsdata.TempDataMaj[index].Temp}°C");
+                       Console.WriteLine($"Dagen efter:{Månadsdata.TempDataMaj[index+1].Date}, temp:{Månadsdata.TempDataMaj[index+1].Temp}°C");
+                       break;
+                   
+                       
+                   }
+               }
+               
+            
+           }
+           
+       }
+       
     }
 
-    public void VanligasteTemp()
+    public static void VanligasteTemp()
     {
+
         int hogstaVarde = 0;
         int vanligastTemp = 0;
 
-        foreach (Temperaturdata t in tempDataMaj)
+        foreach (Temperaturdata t in Månadsdata.TempDataMaj)
         {
             int vanligast = 0;
-            foreach (Temperaturdata compareT in tempDataMaj)
+            foreach (Temperaturdata compareT in Månadsdata.TempDataMaj)
             {
                 if (t.Temp == compareT.Temp)
                 {
@@ -269,7 +319,36 @@
                 }
             }
         }
-        Console.WriteLine($"Vanligaste temperaturen var {vanligastTemp}°C. Den uppmättes totalt: {hogstaVarde} dagar.");
-    }
+            Console.WriteLine($"Vanligaste temperaturen var {vanligastTemp}. Den uppmättes totalt: {hogstaVarde} dagar.");
 
-}
+        /*foreach (Temperaturdata t in Månadsdata.TempDataMaj)
+        {
+            if (t.Temp == vanligast)
+            {
+                Console.WriteLine($"Lägsta temperaturen var: {t.Day} {t.Date} {t.Temp}°C");
+            }
+        }
+
+        return vanligast; */
+    } 
+    
+}     
+             
+
+         
+         
+        
+        
+         
+         
+
+     
+     
+     
+     
+     
+
+
+
+
+
