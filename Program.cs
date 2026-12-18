@@ -5,7 +5,9 @@ class Program
         public static bool runTheProgram = true;
     static void Main(string[] args)
     {
-        int initialInput; 
+        int initialInput;
+        Månadsdata utrakningar = new Månadsdata();
+        
         
         Console.WriteLine("*** Välkommen till Disas Temperaturanalys! ***");
 
@@ -23,7 +25,7 @@ class Program
                     case 1:
                         Console.WriteLine("Vilken information önskar du få ut (väl bland nedanstående alternativ):");
 
-                        Meny();
+                        Meny(Månadsdata utrakningar);
                         
                         break;
                     case 2:
@@ -44,7 +46,7 @@ class Program
 
         }
         
-        static void Meny()
+        static void Meny(Månadsdata utrakningar)
     {
         int MenyVal;
         bool RunMenu = true;
@@ -82,30 +84,30 @@ class Program
                 switch (MenyVal)
                 {
                     case 1:
-                        Temperaturdata.SkrivUtAlla();
+                        utrakningar.SkrivUtAlla();
                         Console.WriteLine("--------------------------------------");
                         break;
                     case 2:
-                        double medelTemp = Temperaturdata.BeraknaMedelTemp();
+                        double medelTemp = utrakningar.BeraknaMedelTemp();
                         Console.WriteLine($"Medeltemperaturen för Maj månad var: {medelTemp:f1}°C");
                         Console.WriteLine("--------------------------------------");
                         break;
                     case 3:
-                        Temperaturdata.SkrivUtHogstaTemp();
+                        utrakningar.SkrivUtHogstaTemp();
                         Console.WriteLine("---------------------------------------");
                         break;
                     case 4:
-                        Temperaturdata.SkrivUtLagstaTemp();
+                        utrakningar.SkrivUtLagstaTemp();
                         Console.WriteLine("----------------------------------------");
                         break;
                     case 5:
-                        int median = Temperaturdata.BeraknaMedianTemp();
+                        int median = utrakningar.BeraknaMedianTemp();
                         Console.WriteLine($"Mediantemperaturen för Maj var: {median}°C");
                         Console.WriteLine("----------------------------------------");
 
                         break;
                     case 6:
-                        int[] sorteradeTemperaturer = Temperaturdata.SorteraTemp();
+                        int[] sorteradeTemperaturer = utrakningar.SorteraTemp();
                         Console.WriteLine($"här är listan, sorterad som du önskat:");
                         foreach (int t in sorteradeTemperaturer)
                         {
@@ -113,14 +115,14 @@ class Program
                         }
                         break;
                     case 7:
-                        Temperaturdata.ValjOverstigandeDagar();
+                        utrakningar.ValjOverstigandeDagar();
                         break;
                     case 8:
                         Console.WriteLine("Under uppbyggnad...");
 
                         break;
                     case 9:
-                        Temperaturdata.VanligasteTemp();
+                        utrakningar.VanligasteTemp();
 
                         break;
                     case 10:

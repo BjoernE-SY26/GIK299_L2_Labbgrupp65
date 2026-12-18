@@ -18,7 +18,7 @@ public class Temperaturdata
         Day = day;
     }
 
-    public static void SkrivUtAlla()
+    public void SkrivUtAlla()
     {
 
         {
@@ -32,7 +32,7 @@ public class Temperaturdata
         }
     }
 
-    public static double BeraknaMedelTemp()
+    public double BeraknaMedelTemp()
     {
         int summa = 0;
 
@@ -48,7 +48,7 @@ public class Temperaturdata
 
     }
 
-    public static int SkrivUtHogstaTemp()
+    public int SkrivUtHogstaTemp()
     {
         int hogstaTemp = Månadsdata.TempDataMaj[0].Temp;
 
@@ -71,7 +71,7 @@ public class Temperaturdata
         return hogstaTemp;
     }
 
-    public static int SkrivUtLagstaTemp()
+    public int SkrivUtLagstaTemp()
     {
         int lagstaTemp = Månadsdata.TempDataMaj[0].Temp;
 
@@ -95,7 +95,7 @@ public class Temperaturdata
     }
 
 
-    public static int BeraknaMedianTemp()
+    public int BeraknaMedianTemp()
     {
         int[] temperaturer = new int[Månadsdata.TempDataMaj.Length];
 
@@ -111,7 +111,7 @@ public class Temperaturdata
     }
 
 
-    public static int[] SorteraTemp()
+    public int[] SorteraTemp()
     {
         bool case1 = true;
         int tempOrderChoice;
@@ -168,7 +168,7 @@ public class Temperaturdata
         return temperaturer;
     }
 
-    public static void ValjOverstigandeDagar()
+    public void ValjOverstigandeDagar()
     {
         int chosenValue;
         bool run = true;
@@ -208,7 +208,7 @@ public class Temperaturdata
         {
             Console.WriteLine(d);
         }*/
-    public static void BeforeandAfter(){
+    public void BeforeandAfter(){
        int chosenValue;
        bool cases = true;
        bool lastTry = false;
@@ -296,7 +296,7 @@ public class Temperaturdata
        
     }
 
-    public static void VanligasteTemp()
+    public void VanligasteTemp()
     {
 
         int hogstaVarde = 0;

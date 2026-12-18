@@ -7,7 +7,7 @@ public class Månadsdata
     
     // Vi har vidare valt att manuellt lägga in dagarnas temperaturer för att lättare kunna överblickade de resultat vi 
     //  får i tjärnuppgifterna, samt för att lätt kunna hålla koll på vår data vid testkörningar.
-    public static Temperaturdata[] TempDataMaj { get; } =
+    public Temperaturdata[] TempDataMaj { get; } =
     {
         new Temperaturdata("måndag", "1/5", 18),
         new Temperaturdata("tisdag", "2/5", 20),
