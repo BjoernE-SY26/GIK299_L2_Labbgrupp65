@@ -2,10 +2,9 @@ namespace GIK299_L2_Labbgrupp65;
 
 public class Månadsdata
 {
-    //Till följd av dennes storlek så beslutade vi att det skulle vara lättast att överblicka ifall 
-    //nedanstående "basdata" ligger skiljt från klassen med alla beräkningar (Temperaturdata.cs)
     
-    // Vi har vidare valt att manuellt lägga in dagarnas temperaturer för att lättare kunna överblickade de resultat vi 
+    
+    // Vi har valt att manuellt lägga in dagarnas temperaturer för att lättare kunna överblickade de resultat vi 
     //  får i tjärnuppgifterna, samt för att lätt kunna hålla koll på vår data vid testkörningar.
     public Temperaturdata[] TempDataMaj { get; } =
     {
@@ -28,7 +27,7 @@ public class Månadsdata
         new Temperaturdata("onsdag", "17/5", 4),
         new Temperaturdata("torsdag", "18/5", 6),
         new Temperaturdata("fredag", "19/5", 13),
-        new Temperaturdata("lördag", "20/5", 14),
+        new Temperaturdata("lördag", "20/5", 2),
         new Temperaturdata("söndag", "21/5", 15),
         new Temperaturdata("måndag", "22/5", 18),
         new Temperaturdata("tisdag", "23/5", 17),
@@ -42,6 +41,8 @@ public class Månadsdata
         new Temperaturdata("onsdag", "31/5", 5),
         
     };
+    
+    //Vår metod för att skriva ut alla datum
      public void SkrivUtAlla()
     {
 
@@ -55,7 +56,7 @@ public class Månadsdata
 
         }
     }
-
+//Beräknar medeltempen genom att iterera listan, beräkna infon och dela med längden av arrayen
     public double BeraknaMedelTemp()
     {
         int summa = 0;
@@ -71,7 +72,7 @@ public class Månadsdata
 
 
     }
-
+//beräknar högsta temp genom att jämföra, spara och/eller skriva över det högsta värdet allteftersom arrayen loopas igenom.
     public int SkrivUtHogstaTemp()
     {
         int hogstaTemp = TempDataMaj[0].Temp;
@@ -95,6 +96,7 @@ public class Månadsdata
         return hogstaTemp;
     }
 
+//beräknar högsta temp genom att jämföra, spara och/eller skriva över det lägsta värdet allteftersom arrayen loopas igenom.
     public int SkrivUtLagstaTemp()
     {
         int lagstaTemp = TempDataMaj[0].Temp;
@@ -119,6 +121,7 @@ public class Månadsdata
     }
 
 
+    //Sorterar arrayen och tar medianvärdet av arrayens längd
     public int BeraknaMedianTemp()
     {
         int[] temperaturer = new int[TempDataMaj.Length];
@@ -134,15 +137,15 @@ public class Månadsdata
         return temperaturer[15];
     }
 
-
+//skapat 2 cases, där den ena sorterar uppåt och den andra vänder på denna sorterade lista
     public int[] SorteraTemp()
     {
         bool case1 = true;
         int tempOrderChoice;
         int[]temperaturer = new int[TempDataMaj.Length];
         Console.WriteLine("Välj ifall du vill ha temperaturerna i:");
-        Console.WriteLine("1: stigande ordning");
-        Console.WriteLine("2: fallande ordning");
+        Console.WriteLine("\t1: stigande ordning");
+        Console.WriteLine("\t2: fallande ordning");
         bool sorteradOrdning = int.TryParse(Console.ReadLine(), out tempOrderChoice);
         while (case1)
         {
@@ -163,7 +166,7 @@ public class Månadsdata
             for (int i = 0; i < TempDataMaj.Length; i++)
             {
                 temperaturer[i] = TempDataMaj[i].Temp;
-                // Array.Sort(temperaturer);
+                
             }
 
 
@@ -191,7 +194,7 @@ public class Månadsdata
         } 
         return temperaturer;
     }
-
+//skriver ut alla dagar + temperaturer som överstiger det valda tröskelvärdet
     public void ValjOverstigandeDagar()
     {
         int chosenValue;
@@ -227,11 +230,7 @@ public class Månadsdata
         }
     }
     
-
-       /* foreach (var d in datum)
-        {
-            Console.WriteLine(d);
-        }*/
+    //skapat upp olika scenarion beroende på användarens input.
     public void BeforeandAfter(){
        int chosenValue;
        bool cases = true;
@@ -241,13 +240,13 @@ public class Månadsdata
 
        while (cases)
        {
-           //"case" 1
+           //Scenario 1
            if (!choice)
            {
                Console.WriteLine("Felaktigt värde, försök igen fast med siffror!");
                choice = int.TryParse(Console.ReadLine(), out chosenValue); 
            }
-            //"case" 2
+            //Scenario 2
            while (choice)
            {
                cases = false;
@@ -318,7 +317,8 @@ public class Månadsdata
        }
        
     }
-
+//Vi loopar igenom en array inuti en array, och jämför ifall det finns flera dagar med samma temperatur.
+//Högst antal dagar med samma temperatur är vad som sparas.
     public void VanligasteTemp()
     {
 
@@ -342,17 +342,8 @@ public class Månadsdata
                 }
             }
         }
-            Console.WriteLine($"Vanligaste temperaturen var {vanligastTemp}. Den uppmättes totalt: {hogstaVarde} dagar.");
-
-        /*foreach (Temperaturdata t in TempDataMaj)
-        {
-            if (t.Temp == vanligast)
-            {
-                Console.WriteLine($"Lägsta temperaturen var: {t.Day} {t.Date} {t.Temp}°C");
-            }
-        }
-
-        return vanligast; */
+            Console.WriteLine($"Vanligaste temperaturen var {vanligastTemp}°C. Den uppmättes totalt: {hogstaVarde} dagar.");
+            
     } 
     
 }
