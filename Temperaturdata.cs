@@ -113,12 +113,25 @@ public class Temperaturdata
 
     public static int[] SorteraTemp()
     {
+        bool case1 = true;
         int tempOrderChoice;
         int[]temperaturer = new int[Månadsdata.TempDataMaj.Length];
         Console.WriteLine("Välj ifall du vill ha temperaturerna i:");
         Console.WriteLine("1: stigande ordning");
         Console.WriteLine("2: fallande ordning");
         bool sorteradOrdning = int.TryParse(Console.ReadLine(), out tempOrderChoice);
+        while (case1)
+        {
+            if (!sorteradOrdning)
+            {
+                Console.WriteLine("fel inmatning, du måste svara 1 eller 2");
+                sorteradOrdning = int.TryParse(Console.ReadLine(), out tempOrderChoice);
+            }
+            else
+            {
+                case1 = false;
+            }
+        }
         while (sorteradOrdning)
         {
 
@@ -151,41 +164,54 @@ public class Temperaturdata
                     sorteradOrdning = int.TryParse(Console.ReadLine(), out tempOrderChoice);
                     break;
             }
-        }
+        } 
         return temperaturer;
     }
 
     public static void ValjOverstigandeDagar()
     {
-        string[] datum = new String[Månadsdata.TempDataMaj.Length];
-        int[] temp = new int[Månadsdata.TempDataMaj.Length];
         int chosenValue;
-        Console.WriteLine("Ange tröskelvärde:");
-        bool choice = int.TryParse(Console.ReadLine(), out chosenValue);
+        bool run = true;
 
-        for (int i = 0; i < Månadsdata.TempDataMaj.Length; i++)
+        while (run)
         {
-            //Console.WriteLine(Månadsdata.TempDataMaj[i].Temp);
-            if (chosenValue<Månadsdata.TempDataMaj[i].Temp)
-            {
-                datum[i] = Månadsdata.TempDataMaj[i].Date;
-                Console.WriteLine(datum[i]);
+            Console.WriteLine("Ange tröskelvärde:");
 
-            }
-            if (chosenValue>=22)
+            if (int.TryParse(Console.ReadLine(), out chosenValue))
             {
-                Console.WriteLine("Felaktigt värde, temperaturen får inte överstiga månadens högsta eller lägsta temperatur");
+                if (chosenValue >= 22 || chosenValue < 0)
+                {
+                    Console.WriteLine("Felaktigt värde, ange ett värde mellan 0 och 21.");
+                }
+                else
+                {
+                    for (int i = 0; i < Månadsdata.TempDataMaj.Length; i++)
+                    {
+                        if (chosenValue < Månadsdata.TempDataMaj[i].Temp)
+                        {
+                            Console.WriteLine($"{Månadsdata.TempDataMaj[i].Date}: {Månadsdata.TempDataMaj[i].Temp}°C");
+                        }
+                    }
+
+                    run = false;
+                }
+            }
+            else
+            {
+                Console.WriteLine("Fel, testa igen och ange ett nummer.");
             }
         }
+    }
+    
 
        /* foreach (var d in datum)
         {
             Console.WriteLine(d);
         }*/
-    }
     public static void BeforeandAfter(){
        int chosenValue;
        bool cases = true;
+       bool lastTry = false;
        Console.WriteLine("välj ett datum i Maj för att få den dagens temperatur samt dagen innan och efter:");
        bool choice = int.TryParse(Console.ReadLine(), out chosenValue);
 
@@ -215,12 +241,22 @@ public class Temperaturdata
                }
                else if (chosenValue>31)
                {
-                   Console.WriteLine("Du måste mata in ett värde mellan 1-31");
-                   choice = int.TryParse(Console.ReadLine(), out chosenValue);
-                   if (!choice)
+                   while (!lastTry)
                    {
-                       Console.WriteLine("måste vara en siffra mellan 1-31!!");
+                       Console.WriteLine("Du måste mata in ett värde mellan 1-31");
                        choice = int.TryParse(Console.ReadLine(), out chosenValue);
+                       if (!choice)
+                       {
+                           Console.WriteLine("måste vara en siffra mellan 1-31!!");
+                           choice = int.TryParse(Console.ReadLine(), out chosenValue);
+                           
+                       }
+                       else
+                       {
+                           Console.WriteLine("sefsefes");
+                           lastTry = true;
+                           break;
+                       }
                        
                    }
                }
@@ -259,7 +295,42 @@ public class Temperaturdata
        }
        
     }
-    
+
+    public static void VanligasteTemp()
+    {
+
+        int hogstaVarde = 0;
+        int vanligastTemp = 0;
+
+        foreach (Temperaturdata t in Månadsdata.TempDataMaj)
+        {
+            int vanligast = 0;
+            foreach (Temperaturdata compareT in Månadsdata.TempDataMaj)
+            {
+                if (t.Temp == compareT.Temp)
+                {
+                    vanligast++;
+                }
+
+                if (hogstaVarde < vanligast)
+                {
+                    hogstaVarde = vanligast;
+                    vanligastTemp = compareT.Temp;
+                }
+            }
+        }
+            Console.WriteLine($"Vanligaste temperaturen var {vanligastTemp}. Den uppmättes totalt: {hogstaVarde} dagar.");
+
+        /*foreach (Temperaturdata t in Månadsdata.TempDataMaj)
+        {
+            if (t.Temp == vanligast)
+            {
+                Console.WriteLine($"Lägsta temperaturen var: {t.Day} {t.Date} {t.Temp}°C");
+            }
+        }
+
+        return vanligast; */
+    } 
     
 }     
              

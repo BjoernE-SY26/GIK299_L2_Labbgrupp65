@@ -41,11 +41,6 @@ class Program
             {
                 Console.WriteLine("Du måste skriva in en siffra, 1 eller 2");
             }
-                    
-                
-                
-            
-
 
         }
         
@@ -125,7 +120,7 @@ class Program
 
                         break;
                     case 9:
-                        Console.WriteLine("Under uppbyggnad...");
+                        Temperaturdata.VanligasteTemp();
 
                         break;
                     case 10:
@@ -148,31 +143,5 @@ class Program
 
     }
 
-        
-        
-        
-        /* Lagt samtliga i den nya klassen, Användaralternativ
-         
-         Temperaturdata.SkrivUtAlla();
-
-        double medelTemp = Temperaturdata.BeraknaMedelTemp();
-
-        Console.WriteLine("--------------------------------------");
-        
-        Console.WriteLine($"Medeltemperaturen är: {medelTemp:f1}°C");
-
-        Console.WriteLine("---------------------------------------");
-
-        Temperaturdata.SkrivUtHogstaTemp();
-
-        Console.WriteLine("---------------------------------------");
-        
-        Temperaturdata.SkrivUtLagstaTemp();
-
-        Console.WriteLine("----------------------------------------");
-
-        int median = Temperaturdata.BeraknaMedianTemp();
-        Console.WriteLine($"Median temperaturen för Maj är: {median}°C");
-*/
     }
 }
